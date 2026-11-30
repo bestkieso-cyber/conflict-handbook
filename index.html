@@ -205,7 +205,7 @@ input[type=range]::-moz-range-thumb{width:max(22px,calc(var(--u)*2.4));height:ma
 @container (max-width:640px){.ice{--u:2.3cqw;padding:calc(var(--u)*2.2) calc(var(--u)*2.4)}.ibody{grid-template-columns:1fr;grid-template-areas:'fig' 'cap' 'col' 'end'}.ifig{aspect-ratio:1}.lay li{grid-template-columns:calc(var(--u)*10) 1fr}}
 
 @media (max-width:720px){
-  .bar{padding:0 10px}h1{font-size:18px}.cr{font-size:10px;white-space:normal;line-height:1.2}.nick{width:118px}
+  .bar{height:auto;min-height:56px;padding:6px 10px;gap:8px}.ttl{flex:1 1 auto}h1{font-size:min(18px,4.6vw)}.cr{font-size:10px;white-space:normal;line-height:1.25;margin-top:1px}.bar .r{gap:0}.nick{width:112px;height:36px;padding:0 8px;border-radius:18px}.nick::placeholder{font-size:13px}
   .rail{width:50px;padding:10px 4px 10px 6px}.tab{justify-content:center;padding:6px 0;min-height:46px}.tab .lab{display:none}
   .scroller{padding:8px 8px 24px 4px}
   .pgwrap{width:100%}
@@ -221,6 +221,8 @@ input[type=range]::-moz-range-thumb{width:max(22px,calc(var(--u)*2.4));height:ma
 .ends{flex-wrap:wrap;row-gap:calc(var(--u)*.4);font-size:calc(var(--u)*1.9)}
 .ends span{white-space:nowrap}
 .ends #inMark{order:3;width:100%;text-align:center}
+.scale,.scale.spread{margin:0 calc(var(--u)*-1.6);gap:calc(var(--u)*.4)!important}
+.cd{display:flex;align-items:center;justify-content:center;width:100%;height:auto;line-height:1;font-size:calc(var(--u)*1.5);letter-spacing:-.04em;padding:0 0 .08em;overflow:visible}
 }
 </style>
 </head>
