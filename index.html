@@ -211,6 +211,17 @@ input[type=range]::-moz-range-thumb{width:max(22px,calc(var(--u)*2.4));height:ma
   .pgwrap{width:100%}
 }
 @media (prefers-reduced-motion:reduce){.blob{animation:none}.panel.enter{animation:none}.blob,.cp,.cd,.tab{transition:none}}
+/* ---- 手機窄版補強：放在最後，避免被前面的基本規則蓋掉 ---- */
+@container (max-width:640px){
+.pn.fill,.tx{flex:none}
+.scale,.scale.spread{margin:0 calc(var(--u)*-1.2);display:grid!important;grid-template-columns:repeat(11,minmax(0,1fr))!important;gap:calc(var(--u)*.55)!important}
+.scale.spread .cd{width:auto!important}
+.eva{grid-template-columns:1fr!important;row-gap:calc(var(--u)*1.2)}
+.eva .lbl{height:auto!important}
+.ends{flex-wrap:wrap;row-gap:calc(var(--u)*.4);font-size:calc(var(--u)*1.9)}
+.ends span{white-space:nowrap}
+.ends #inMark{order:3;width:100%;text-align:center}
+}
 </style>
 </head>
 <body data-tab="1">
