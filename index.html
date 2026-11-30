@@ -402,8 +402,8 @@ input[type=range]::-moz-range-thumb{width:max(22px,calc(var(--u)*2.4));height:ma
   var TRANSIENT=['dGo','dAns','mGo','mAns'];
   function $(id){return document.getElementById(id)}
   function has(s){return s&&String(s).trim().length>0}
-  function load(){try{var raw=localStorage.getItem(KEY);if(raw){var o=JSON.parse(raw);for(var k in o){if(k in S&&TRANSIENT.indexOf(k)<0)S[k]=o[k]}}}catch(e){canSave=false}}
-  function save(){try{var c={};for(var k in S){if(TRANSIENT.indexOf(k)<0)c[k]=S[k]}localStorage.setItem(KEY,JSON.stringify(c));canSave=true}catch(e){canSave=false}$('saveNote').textContent=canSave?'':'此裝置無法儲存'}
+  function load(){try{localStorage.removeItem(KEY);localStorage.removeItem('conflict-handbook-v1')}catch(e){}}
+  function save(){}
 
   function grow(t){t.style.height='auto';if(t.scrollHeight>0)t.style.height=t.scrollHeight+'px'}
   function growAll(){document.querySelectorAll('textarea.tx').forEach(function(t){if(t.offsetParent)grow(t)})}
@@ -605,9 +605,8 @@ input[type=range]::-moz-range-thumb{width:max(22px,calc(var(--u)*2.4));height:ma
   buildScale('outScale','outStuck','stuck');buildChips('outFeelChips',FEELS,'outFeel');
   renderTests();wire();nick();
   var m=/^#step([1-6])$/.exec(location.hash);
-  go(m?+m[1]:(S.tab>=1&&S.tab<=6?S.tab:1),false);
+  go(m?+m[1]:1,false);
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(growAll);
-  try{if(window.claude&&window.claude.hot&&window.claude.hot.snapshot)window.claude.hot.snapshot(function(){var c={};for(var k in S){if(TRANSIENT.indexOf(k)<0)c[k]=S[k]}return c})}catch(e){}
 })();
 </script>
 </body>
